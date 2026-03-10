@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Welcome Hero -->
+<section class="dashboard-hero">
+    <div class="dashboard-hero-content">
+        <span class="hero-badge"><i class="fas fa-hand-sparkles"></i> Welcome Back</span>
+        <h1>Hello, <span class="gradient-text">{{ fullname }}</span>!</h1>
+        <p>Ready to capture your next memorable moment? Explore our services or book a photographer today.</p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('services') }}" class="btn btn-primary btn-lg">
+                <i class="fas fa-camera"></i> View Services
+            </a>
+            <a href="{{ url_for('photographers') }}" class="btn btn-outline-dark btn-lg">
+                <i class="fas fa-users"></i> Find Photographers
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Actions -->
+<section class="section">
+    <div class="section-container">
+        <div class="section-header">
+            <span class="section-tag">Quick Actions</span>
+            <h2>What Would You Like To Do?</h2>
+        </div>
+        <div class="action-grid">
+            <div class="action-card">
+                <div class="action-icon" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <h3>Book a Session</h3>
+                <p>Ready for your shoot? Schedule a photographer and lock in your perfect date.</p>
+                <a href="{{ url_for('booking') }}" class="btn btn-primary btn-sm">
+                    <i class="fas fa-arrow-right"></i> Start Booking
+                </a>
+            </div>
+            <div class="action-card">
+                <div class="action-icon" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                    <i class="fas fa-user-group"></i>
+                </div>
+                <h3>Our Photographers</h3>
+                <p>Browse our roster of vetted professionals specializing in every photography style.</p>
+                <a href="{{ url_for('photographers') }}" class="btn btn-primary btn-sm">
+                    <i class="fas fa-arrow-right"></i> Meet the Team
+                </a>
+            </div>
+            <div class="action-card">
+                <div class="action-icon" style="background: linear-gradient(135deg, #4ecdc4, #2d9cdb);">
+                    <i class="fas fa-box-open"></i>
+                </div>
+                <h3>View Packages</h3>
+                <p>Explore our wedding, portrait, and commercial photography packages & pricing.</p>
+                <a href="{{ url_for('services') }}" class="btn btn-primary btn-sm">
+                    <i class="fas fa-arrow-right"></i> See Packages
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

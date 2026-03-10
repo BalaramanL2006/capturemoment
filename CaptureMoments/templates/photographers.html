@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-header">
+    <div class="section-container">
+        <span class="section-tag">Our Team</span>
+        <h1>Meet Our Photographers</h1>
+        <p>Browse our talented team of professionals and find the perfect match for your needs.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-container">
+        <div class="photographers-grid">
+            <div class="photographer-card">
+                <div class="photographer-img">
+                    <img src="{{ url_for('static', filename='images/arjun.jpg') }}" alt="Arjun Mehta">
+                    <span class="photographer-badge">Top Rated</span>
+                </div>
+                <div class="photographer-info">
+                    <h3>Arjun Mehta</h3>
+                    <p class="photographer-specialty">Wedding & Lifestyle Photographer</p>
+                    <div class="photographer-meta">
+                        <span class="rating"><i class="fas fa-star"></i> 4.7</span>
+                        <span class="location"><i class="fas fa-map-marker-alt"></i> Mumbai</span>
+                    </div>
+                    <p class="photographer-desc">Passionate about capturing timeless wedding moments and authentic emotions through creative storytelling.</p>
+                    <a href="/booking?photographer=Arjun+Mehta" class="btn btn-primary btn-sm">Book Arjun</a>
+                </div>
+            </div>
+
+            <div class="photographer-card">
+                <div class="photographer-img">
+                    <img src="{{ url_for('static', filename='images/ravi.jpg') }}" alt="Ravi Sharma">
+                    <span class="photographer-badge">Popular</span>
+                </div>
+                <div class="photographer-info">
+                    <h3>Ravi Sharma</h3>
+                    <p class="photographer-specialty">Portrait & Studio Specialist</p>
+                    <div class="photographer-meta">
+                        <span class="rating"><i class="fas fa-star"></i> 4.6</span>
+                        <span class="location"><i class="fas fa-map-marker-alt"></i> Bangalore</span>
+                    </div>
+                    <p class="photographer-desc">Expert in modern portrait photography with strong lighting techniques and artistic compositions.</p>
+                    <a href="/booking?photographer=Ravi+Sharma" class="btn btn-primary btn-sm">Book Ravi</a>
+                </div>
+            </div>
+
+            <div class="photographer-card">
+                <div class="photographer-img">
+                    <img src="{{ url_for('static', filename='images/neha.jpg') }}" alt="Neha Kapoor">
+                    <span class="photographer-badge">Featured</span>
+                </div>
+                <div class="photographer-info">
+                    <h3>Neha Kapoor</h3>
+                    <p class="photographer-specialty">Commercial & Brand Photographer</p>
+                    <div class="photographer-meta">
+                        <span class="rating"><i class="fas fa-star"></i> 4.9</span>
+                        <span class="location"><i class="fas fa-map-marker-alt"></i> Delhi</span>
+                    </div>
+                    <p class="photographer-desc">Works with brands to create powerful visual content that enhances identity and storytelling.</p>
+                    <a href="/booking?photographer=Neha+Kapoor" class="btn btn-primary btn-sm">Book Neha</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

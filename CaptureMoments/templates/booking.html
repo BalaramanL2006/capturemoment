@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-header">
+    <div class="section-container">
+        <span class="section-tag">Booking</span>
+        <h1>Book a Photographer</h1>
+        <p>Fill in the details below to schedule your perfect session.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-container">
+        <div class="form-card">
+            <div class="form-card-header">
+                <div class="form-icon"><i class="fas fa-calendar-check"></i></div>
+                <h2>Session Details</h2>
+                <p>Complete the form below and we'll confirm your booking.</p>
+            </div>
+            <form action="/booking" method="POST" class="modern-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" name="name" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" name="email" placeholder="you@example.com" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="text" name="phone" placeholder="+91 98765 43210" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Event Type</label>
+                        <select name="event_type" required>
+                            <option value="" disabled selected>Select event type</option>
+                            <option value="Wedding">Wedding Photography</option>
+                            <option value="Portrait">Portrait Sessions</option>
+                            <option value="Commercial">Commercial Photography</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Photographer</label>
+                        <select name="photographer" required>
+                            <option value="" disabled selected>Select photographer</option>
+                            <option value="Arjun Mehta">Arjun Mehta</option>
+                            <option value="Ravi Sharma">Ravi Sharma</option>
+                            <option value="Neha Kapoor">Neha Kapoor</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Package</label>
+                        <select name="package" required>
+                            <option value="" disabled selected>Select package</option>
+                            <option value="Basic">Basic Package</option>
+                            <option value="Standard">Standard Package</option>
+                            <option value="Premium">Premium Package</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Start Date</label>
+                        <input type="date" name="start_date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>End Date</label>
+                        <input type="date" name="end_date" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <select name="payment" required>
+                        <option value="" disabled selected>Select payment method</option>
+                        <option value="Credit Card">Credit Card</option>
+                        <option value="PayPal">PayPal</option>
+                        <option value="UPI">UPI</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Special Requests <span class="optional">(Optional)</span></label>
+                    <textarea name="notes" placeholder="Any special requirements or notes..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg btn-full">
+                    <i class="fas fa-check-circle"></i> Confirm Booking
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

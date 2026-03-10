@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CaptureMoments - Find Professional Photographers Near You</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Landing Navbar -->
+    <nav id="navbar" class="landing-nav">
+        <div class="nav-container">
+            <a href="{{ url_for('index') }}" class="nav-logo">
+                <i class="fas fa-aperture fa-lg"></i>
+                <span class="logo-text">Capture<span class="logo-accent">Moments</span></span>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="nav-menu" id="navMenu">
+                <a href="{{ url_for('photographers') }}" class="nav-link">Photographers</a>
+                <a href="{{ url_for('services') }}" class="nav-link">Services</a>
+                <a href="{{ url_for('about') }}" class="nav-link">About</a>
+                <div class="nav-auth">
+                    <a href="{{ url_for('login') }}" class="btn btn-ghost">Login</a>
+                    <a href="{{ url_for('signup') }}" class="btn btn-primary-nav">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-landing">
+        <div class="hero-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+        <div class="hero-content">
+            <span class="hero-badge"><i class="fas fa-star"></i> #1 Photography Platform</span>
+            <h1>Find Professional<br>Photographers <span class="gradient-text">Near You</span></h1>
+            <p class="hero-subtitle">Connect with top-rated photographers for weddings, portraits, events, and more. Book your perfect session in minutes.</p>
+            <div class="hero-buttons">
+                <a href="{{ url_for('photographers') }}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-camera"></i> Browse Photographers
+                </a>
+                <a href="{{ url_for('signup') }}" class="btn btn-outline-hero btn-lg">
+                    <i class="fas fa-calendar-check"></i> Book a Session
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">500+</span>
+                    <span class="stat-label">Photographers</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number">10K+</span>
+                    <span class="stat-label">Sessions Booked</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number">4.9</span>
+                    <span class="stat-label">Avg Rating</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photography Categories -->
+    <section class="section categories-section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">Categories</span>
+                <h2>Photography For Every Occasion</h2>
+                <p>From intimate portraits to grand celebrations, find the right photographer for your needs.</p>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-icon" style="background: linear-gradient(135deg, #ff6b9d, #c44569);">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Wedding</h3>
+                    <p>Capture your special day with elegance and emotion</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon" style="background: linear-gradient(135deg, #4ecdc4, #2d9cdb);">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>Portrait</h3>
+                    <p>Professional headshots and personal portrait sessions</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                        <i class="fas fa-champagne-glasses"></i>
+                    </div>
+                    <h3>Event</h3>
+                    <p>Corporate events, parties, and celebrations covered</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon" style="background: linear-gradient(135deg, #a18cd1, #fbc2eb);">
+                        <i class="fas fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3>Fashion</h3>
+                    <p>Editorial and fashion photography that stands out</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Photographers -->
+    <section class="section featured-section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">Top Rated</span>
+                <h2>Featured Photographers</h2>
+                <p>Hand-picked professionals trusted by thousands of clients.</p>
+            </div>
+            <div class="photographers-grid">
+                <div class="photographer-card">
+                    <div class="photographer-img">
+                        <img src="{{ url_for('static', filename='images/arjun.jpg') }}" alt="Arjun Mehta">
+                        <span class="photographer-badge">Top Rated</span>
+                    </div>
+                    <div class="photographer-info">
+                        <h3>Arjun Mehta</h3>
+                        <p class="photographer-specialty">Wedding & Lifestyle Photographer</p>
+                        <div class="photographer-meta">
+                            <span class="rating"><i class="fas fa-star"></i> 4.7</span>
+                            <span class="location"><i class="fas fa-map-marker-alt"></i> Mumbai</span>
+                        </div>
+                        <a href="{{ url_for('login') }}" class="btn btn-primary btn-sm">Book Now</a>
+                    </div>
+                </div>
+                <div class="photographer-card">
+                    <div class="photographer-img">
+                        <img src="{{ url_for('static', filename='images/ravi.jpg') }}" alt="Ravi Sharma">
+                        <span class="photographer-badge">Popular</span>
+                    </div>
+                    <div class="photographer-info">
+                        <h3>Ravi Sharma</h3>
+                        <p class="photographer-specialty">Portrait & Studio Specialist</p>
+                        <div class="photographer-meta">
+                            <span class="rating"><i class="fas fa-star"></i> 4.6</span>
+                            <span class="location"><i class="fas fa-map-marker-alt"></i> Bangalore</span>
+                        </div>
+                        <a href="{{ url_for('login') }}" class="btn btn-primary btn-sm">Book Now</a>
+                    </div>
+                </div>
+                <div class="photographer-card">
+                    <div class="photographer-img">
+                        <img src="{{ url_for('static', filename='images/neha.jpg') }}" alt="Neha Kapoor">
+                        <span class="photographer-badge">Featured</span>
+                    </div>
+                    <div class="photographer-info">
+                        <h3>Neha Kapoor</h3>
+                        <p class="photographer-specialty">Commercial & Brand Photographer</p>
+                        <div class="photographer-meta">
+                            <span class="rating"><i class="fas fa-star"></i> 4.9</span>
+                            <span class="location"><i class="fas fa-map-marker-alt"></i> Delhi</span>
+                        </div>
+                        <a href="{{ url_for('login') }}" class="btn btn-primary btn-sm">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section how-section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">Simple Process</span>
+                <h2>How It Works</h2>
+                <p>Book your dream photographer in three easy steps.</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-icon"><i class="fas fa-search"></i></div>
+                    <h3>Browse & Discover</h3>
+                    <p>Explore our curated roster of professional photographers by category, style, or location.</p>
+                </div>
+                <div class="step-connector"><i class="fas fa-arrow-right"></i></div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-icon"><i class="fas fa-calendar-alt"></i></div>
+                    <h3>Pick & Schedule</h3>
+                    <p>Choose your photographer, select your date and package, then schedule your session.</p>
+                </div>
+                <div class="step-connector"><i class="fas fa-arrow-right"></i></div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-icon"><i class="fas fa-images"></i></div>
+                    <h3>Capture & Cherish</h3>
+                    <p>Enjoy your shoot and receive professionally edited photos delivered to your gallery.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials-section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">Testimonials</span>
+                <h2>What Our Clients Say</h2>
+                <p>Real stories from happy clients who trusted us with their special moments.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p>"Sarah captured our wedding so beautifully. Every photo tells a story. We couldn't be happier with the results!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">A</div>
+                        <div>
+                            <strong>Anita & Raj Sharma</strong>
+                            <span>Wedding Photography</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p>"Mike's portrait session was amazing. He made me feel so comfortable and the photos turned out incredible for my portfolio."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">P</div>
+                        <div>
+                            <strong>Priya Patel</strong>
+                            <span>Portrait Session</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p>"Emma delivered outstanding commercial photos for our brand launch. Professional, creative, and delivered on time!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">V</div>
+                        <div>
+                            <strong>Vikram Mehta</strong>
+                            <span>Commercial Shoot</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="section-container">
+            <h2>Ready to Capture Your Moments?</h2>
+            <p>Join thousands of happy clients. Sign up today and book your first session.</p>
+            <div class="cta-buttons">
+                <a href="{{ url_for('signup') }}" class="btn btn-white btn-lg"><i class="fas fa-rocket"></i> Get Started Free</a>
+                <a href="{{ url_for('photographers') }}" class="btn btn-outline-white btn-lg"><i class="fas fa-users"></i> View Photographers</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-top">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <i class="fas fa-aperture"></i>
+                        <span>Capture<span class="logo-accent">Moments</span></span>
+                    </div>
+                    <p>Professional photography services dedicated to capturing your most precious moments with artistry and passion.</p>
+                    <div class="footer-socials">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="{{ url_for('services') }}">Services</a></li>
+                        <li><a href="{{ url_for('photographers') }}">Photographers</a></li>
+                        <li><a href="{{ url_for('about') }}">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="{{ url_for('services') }}">Wedding Photography</a></li>
+                        <li><a href="{{ url_for('services') }}">Portrait Sessions</a></li>
+                        <li><a href="{{ url_for('services') }}">Commercial Shoots</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> Mumbai, India</li>
+                        <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-envelope"></i> support@capturemoments.com</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 CaptureMoments. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('navToggle').addEventListener('click', function() {
+            document.getElementById('navMenu').classList.toggle('active');
+            const icon = this.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
